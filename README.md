@@ -53,8 +53,10 @@ swaps it for a login and keeps that login valid by itself.
 
 The login ends on an address that starts with `jumbo://callbacks/login?code=`. Only the Jumbo app can open
 it, so your browser stays on the login page and seems to do nothing. You copy the address from the
-browser's developer tools. This takes about a minute and works only on a computer, not on a phone or
-tablet. The computer does not have to be the one running Home Assistant.
+browser's developer tools. This takes about a minute and works only in **Chrome, Edge or Firefox** on a
+computer — not on a phone or tablet, and **not in Safari** (Safari's Web Inspector drops custom-scheme
+`302` redirects from both the Console and Network tabs). The computer does not have to be the one running
+Home Assistant.
 
 ### Chrome or Edge
 
@@ -69,38 +71,30 @@ tablet. The computer does not have to be the one running Home Assistant.
    example `Failed to launch 'jumbo://callbacks/login?code=...' because the scheme does not have a
    registered handler.`) and copy it. You can copy the entire line.
 6. If the message is not shown on the Console tab, open the **Network** tab, enable **Preserve log**,
-   select the link in step 2 again and log in. Type `resume` (or `auth.jumbo.com`) in the **Filter**
-   box — do **not** filter for `code=`, because the Network filter only searches request URLs and not
-   response headers. Select the last request to `auth.jumbo.com` with status **302**, open **Headers**
-   > **Response Headers**, and copy the **Location** value starting with
-   `jumbo://callbacks/login?code=`.
+   select the link in step 2 again and log in. Type `auth.jumbo.com` in the **Filter** box — do **not**
+   filter for `code=`, because the Network filter only searches request URLs and not response headers.
+   Select the last request to `auth.jumbo.com` with status **302**, open **Headers** > **Response
+   Headers**, and copy the **Location** value starting with `jumbo://callbacks/login?code=`.
 7. Go back to the dialog in Home Assistant, paste what you copied in **Copied address** and submit.
 
 ### Firefox
 
 1. Do steps 1 to 4 above. In Firefox the developer tools also open with **F12**; select **Network**
    and enable **Persist Logs** (in the gear menu of the Network tab).
-2. Type `resume` (or `auth.jumbo.com`) in the **Filter URLs** box — do **not** filter for `code=`,
-   because the request URL does not contain `code=`. Select the last request to `auth.jumbo.com` with
-   status **302**.
+2. Type `auth.jumbo.com` in the **Filter URLs** box — do **not** filter for `code=`, because the
+   request URL does not contain `code=`. Select the last request to `auth.jumbo.com` with status **302**.
 3. In the **Headers** pane, under **Response Headers**, find **Location**. Its value starts with
    `jumbo://callbacks/login?code=`. Right-click it, choose **Copy Value** and paste it in Home Assistant.
 
-### Safari
-
-1. In Safari, enable **Show features for web developers** under **Settings** > **Advanced**.
-2. Open the **Jumbo login page** link, press **Cmd+Option+I**, select the **Network** tab and enable
-   **Preserve Log** before logging in.
-3. After logging in, filter for `resume` (or `auth.jumbo.com`), select the **302** request, and copy
-   the **Location** response header starting with `jumbo://callbacks/login?code=`.
-
 ### Tips
 
+- **Safari is not supported:** WebKit aborts custom-scheme (`jumbo://`) redirects and does not expose the
+  `Location` header or console error in Web Inspector. Use Chrome, Edge or Firefox for this one-time login.
 - The dialog accepts the address with extra text around it (such as the full Console error message or
   `Location:` header), quotes, or only the part after `code=`. You do not have to trim it.
 - Do not filter the Network tab for `code=`: browsers often do not create a separate network row for the
   custom `jumbo://` redirect, and the Network filter only matches request URLs, not the `Location`
-  response header of the `302` `/authorize/resume` request.
+  response header of the `302` response.
 - The address works once and only for a few minutes. If Home Assistant refuses it, select the link in the
   dialog again, log in again and copy the new address.
 - If you opened the developer tools after logging in, the message or request is missing. Keep the
