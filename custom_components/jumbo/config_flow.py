@@ -108,7 +108,7 @@ OPTIONS_SCHEMA = probatio.Schema(
     }
 )
 
-_PARAMETER = r"[?&]{}=([^&#\s'\"<>]+)"
+_PARAMETER = r"[?&]{}=([^&#\s'\"`<>]+)"
 _CODE = re.compile(_PARAMETER.format("code"))
 _STATE = re.compile(_PARAMETER.format("state"))
 

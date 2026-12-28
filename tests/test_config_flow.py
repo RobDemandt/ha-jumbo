@@ -45,7 +45,14 @@ NEW_TOKENS = Tokens(
     [
         pytest.param(REDIRECT, id="address"),
         pytest.param(f"  '{REDIRECT}'\n", id="quoted_with_whitespace"),
+        pytest.param(f"`{REDIRECT}`", id="backtick_quoted"),
         pytest.param(f"Request URL {REDIRECT} failed", id="surrounding_text"),
+        pytest.param(
+            f"Failed to launch '{REDIRECT}' because the scheme "
+            "does not have a registered handler.",
+            id="console_error",
+        ),
+        pytest.param(f"Location: {REDIRECT}", id="location_header"),
         pytest.param(
             "jumbo://callbacks/login?state=state-1&code=code-1", id="state_first"
         ),

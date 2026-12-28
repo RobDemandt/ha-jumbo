@@ -62,33 +62,50 @@ tablet. The computer does not have to be the one running Home Assistant.
    **Jumbo**. Keep the dialog open.
 2. Select the **Jumbo login page** link in the dialog. It opens in a new tab.
 3. In that new tab, press **F12** (or **Ctrl+Shift+I**, on a Mac **Cmd+Option+I**) and select the
-   **Network** tab in the panel that opens. Do this before you log in: the panel records only what
+   **Console** tab in the panel that opens. Do this before you log in: the panel records only what
    happens while it is open.
 4. Log in with your Jumbo account. After logging in, the page seems to do nothing. That is expected.
-5. In the list on the Network tab, find the last row. It is red and its name starts with `login?code=`.
-   If the list is long, type `code=` in the **Filter** box at the top of the panel.
-6. Right-click that row and choose **Copy** > **Copy URL**.
-7. Go back to the dialog in Home Assistant, paste the address in **Copied address** and submit.
+5. On the **Console** tab, find the error message containing `jumbo://callbacks/login?code=` (for
+   example `Failed to launch 'jumbo://callbacks/login?code=...' because the scheme does not have a
+   registered handler.`) and copy it. You can copy the entire line.
+6. If the message is not shown on the Console tab, open the **Network** tab, enable **Preserve log**,
+   select the link in step 2 again and log in. Type `resume` (or `auth.jumbo.com`) in the **Filter**
+   box — do **not** filter for `code=`, because the Network filter only searches request URLs and not
+   response headers. Select the last request to `auth.jumbo.com` with status **302**, open **Headers**
+   > **Response Headers**, and copy the **Location** value starting with
+   `jumbo://callbacks/login?code=`.
+7. Go back to the dialog in Home Assistant, paste what you copied in **Copied address** and submit.
 
 ### Firefox
 
-1. Do steps 1 to 4 above. In Firefox the developer tools also open with **F12**; select **Network**.
-2. Type `code=` in the **Filter URLs** box. Select the last request to `auth.jumbo.com`, with status
-   **302**.
+1. Do steps 1 to 4 above. In Firefox the developer tools also open with **F12**; select **Network**
+   and enable **Persist Logs** (in the gear menu of the Network tab).
+2. Type `resume` (or `auth.jumbo.com`) in the **Filter URLs** box — do **not** filter for `code=`,
+   because the request URL does not contain `code=`. Select the last request to `auth.jumbo.com` with
+   status **302**.
 3. In the **Headers** pane, under **Response Headers**, find **Location**. Its value starts with
    `jumbo://callbacks/login?code=`. Right-click it, choose **Copy Value** and paste it in Home Assistant.
 
+### Safari
+
+1. In Safari, enable **Show features for web developers** under **Settings** > **Advanced**.
+2. Open the **Jumbo login page** link, press **Cmd+Option+I**, select the **Network** tab and enable
+   **Preserve Log** before logging in.
+3. After logging in, filter for `resume` (or `auth.jumbo.com`), select the **302** request, and copy
+   the **Location** response header starting with `jumbo://callbacks/login?code=`.
+
 ### Tips
 
-- The dialog accepts the address with extra text around it, quotes, or only the part after `code=`. You
-  do not have to trim it.
+- The dialog accepts the address with extra text around it (such as the full Console error message or
+  `Location:` header), quotes, or only the part after `code=`. You do not have to trim it.
+- Do not filter the Network tab for `code=`: browsers often do not create a separate network row for the
+  custom `jumbo://` redirect, and the Network filter only matches request URLs, not the `Location`
+  response header of the `302` `/authorize/resume` request.
 - The address works once and only for a few minutes. If Home Assistant refuses it, select the link in the
   dialog again, log in again and copy the new address.
-- If you opened the developer tools after logging in, the row is missing. Keep the developer tools open,
-  select the link in the dialog again and log in again. Jumbo may log you in right away without asking for
-  your password; the new row still appears.
-- If the row is still missing, enable **Preserve log** (Chrome, Edge) or **Persist Logs** (Firefox, in
-  the gear menu of the Network tab) and try again.
+- If you opened the developer tools after logging in, the message or request is missing. Keep the
+  developer tools open, select the link in the dialog again and log in again. Jumbo may log you in right
+  away without asking for your password; the new entry still appears.
 
 | Message in the dialog | What to do |
 | --- | --- |
