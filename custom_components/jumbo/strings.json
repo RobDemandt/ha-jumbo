@@ -3,28 +3,28 @@
     "step": {
       "user": {
         "title": "Log in at Jumbo",
-        "description": "1. Open the [Jumbo login page]({url}). It opens in a new tab. Use Chrome, Edge or Firefox on a computer (Safari does not show the `jumbo://` redirect in its developer tools).\n2. In that new tab, press **F12** (on a Mac **Cmd+Option+I**) and open the **Console** tab (Chrome/Edge) or **Network** tab (Firefox). Do this before you log in.\n3. Log in with your Jumbo account. After logging in the page seems to do nothing; that is expected.\n4. In Chrome or Edge, copy the line on the **Console** tab containing `jumbo://callbacks/login?code=` (for example `Failed to launch 'jumbo://callbacks/login?code=...'`). If it is not there (or in Firefox), open the **Network** tab, enable **Preserve log** / **Persist Logs**, filter for `auth.jumbo.com`, select the last `302` request and copy the **Location** response header.\n5. Paste it below.\n\nThe address works once and only for a few minutes. If it is refused, start again with the link in step 1. For more help, see the [instructions]({help_url}).",
+        "description": "1. Open the [Jumbo login page]({url}). It opens in a new tab on your computer.\n2. Log in with your Jumbo account. After logging in, the page stays blank (or your browser says it cannot open the `jumbo://` address; close that popup). That is expected.\n3. Open the page inspector (**Cmd+Option+I** on a Mac, **F12** on Windows/Linux) — or in Safari press **Cmd+Option+U** (Show Page Source; enable **Show features for web developers** under **Settings** > **Advanced** first).\n4. Copy the page source, the `<form>` element (**Elements** / **Inspector** tab > right-click `<form>` > **Copy** > **Copy outerHTML**), or just the `value` of `<input name=\"code\">`.\n5. Paste it below.\n\nThe code works once and only for a few minutes. If it is refused, start again with the link in step 1. For help, see the [instructions]({help_url}).",
         "data": {
-          "redirect": "Copied address"
+          "redirect": "Copied page source or code"
         },
         "data_description": {
-          "redirect": "Paste what you copied. Extra text around the address is no problem."
+          "redirect": "Paste the copied page source, `<form>` HTML, code value, or `jumbo://callbacks/login?code=...` address."
         }
       },
       "reauth_confirm": {
         "title": "Log in at Jumbo again",
-        "description": "1. Open the [Jumbo login page]({url}). It opens in a new tab. Use Chrome, Edge or Firefox on a computer (Safari does not show the `jumbo://` redirect in its developer tools).\n2. In that new tab, press **F12** (on a Mac **Cmd+Option+I**) and open the **Console** tab (Chrome/Edge) or **Network** tab (Firefox). Do this before you log in.\n3. Log in with your Jumbo account. After logging in the page seems to do nothing; that is expected.\n4. In Chrome or Edge, copy the line on the **Console** tab containing `jumbo://callbacks/login?code=` (for example `Failed to launch 'jumbo://callbacks/login?code=...'`). If it is not there (or in Firefox), open the **Network** tab, enable **Preserve log** / **Persist Logs**, filter for `auth.jumbo.com`, select the last `302` request and copy the **Location** response header.\n5. Paste it below.\n\nThe address works once and only for a few minutes. If it is refused, start again with the link in step 1. For more help, see the [instructions]({help_url}).",
+        "description": "1. Open the [Jumbo login page]({url}). It opens in a new tab on your computer.\n2. Log in with your Jumbo account. After logging in, the page stays blank (or your browser says it cannot open the `jumbo://` address; close that popup). That is expected.\n3. Open the page inspector (**Cmd+Option+I** on a Mac, **F12** on Windows/Linux) — or in Safari press **Cmd+Option+U** (Show Page Source; enable **Show features for web developers** under **Settings** > **Advanced** first).\n4. Copy the page source, the `<form>` element (**Elements** / **Inspector** tab > right-click `<form>` > **Copy** > **Copy outerHTML**), or just the `value` of `<input name=\"code\">`.\n5. Paste it below.\n\nThe code works once and only for a few minutes. If it is refused, start again with the link in step 1. For help, see the [instructions]({help_url}).",
         "data": {
-          "redirect": "Copied address"
+          "redirect": "Copied page source or code"
         },
         "data_description": {
-          "redirect": "Paste what you copied. Extra text around the address is no problem."
+          "redirect": "Paste the copied page source, `<form>` HTML, code value, or `jumbo://callbacks/login?code=...` address."
         }
       }
     },
     "error": {
-      "invalid_auth": "Jumbo did not accept this address. Log in again with the link above and paste the new address.",
-      "wrong_state": "This address is from an earlier attempt. Log in again with the link above and paste the new address.",
+      "invalid_auth": "Jumbo did not accept this code. Log in again with the link above and paste the new page source or code.",
+      "wrong_state": "This code is from an earlier attempt. Log in again with the link above and paste the new page source or code.",
       "cannot_connect": "Failed to connect to Jumbo.",
       "unknown": "Unexpected error."
     },
