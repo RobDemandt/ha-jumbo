@@ -3,22 +3,22 @@
     "step": {
       "user": {
         "title": "Inloggen bij Jumbo",
-        "description": "1. Open de [inlogpagina van Jumbo]({url}). Die opent in een nieuw tabblad op je computer.\n2. Log in met je Jumbo-account. Na het inloggen blijft de pagina leeg (of je browser meldt dat het `jumbo://`-adres niet geopend kan worden; sluit die melding). Dat klopt.\n3. Open de ontwikkelaarstools (**Cmd+Option+I** op een Mac, **F12** op Windows/Linux) — of druk in Safari op **Cmd+Option+U** (Toon paginabron; zet eerst **Toon functies voor webontwikkelaars** aan onder **Instellingen** > **Geavanceerd**).\n4. Kopieer de paginabron, het `<form>`-element (tabblad **Elementen** / **Inspector** > rechtsklik `<form>` > **Kopiëren** > **outerHTML kopiëren**), of alleen de `value` van `<input name=\"code\">`.\n5. Plak het hieronder.\n\nDe code werkt één keer en maar een paar minuten. Wordt die geweigerd, begin dan opnieuw met de link bij stap 1. Voor hulp, zie de [instructies]({help_url}).",
+        "description": "1. Open de [inlogpagina van Jumbo]({url}). Die opent in een nieuw tabblad op je computer.\n2. Log in met je Jumbo-account. Na het inloggen blijft de pagina leeg (of je browser meldt dat het `jumbo://`-adres niet geopend kan worden; sluit die melding). Dat klopt.\n3. Open de ontwikkelaarstools (**Cmd+Option+I** op een Mac, **F12** op Windows/Linux) — of druk in Safari op **Cmd+Option+U** (Toon paginabron; zet eerst **Toon functies voor webontwikkelaars** aan onder **Instellingen** > **Geavanceerd**).\n4. Kopieer de paginabron, het `form`-element (tabblad **Elementen** / **Inspector** > rechtsklik `form` > **Kopiëren** > **outerHTML kopiëren**), of alleen de `value` van het `code`-veld.\n5. Plak het hieronder.\n\nDe code werkt één keer en maar een paar minuten. Wordt die geweigerd, begin dan opnieuw met de link bij stap 1. Voor hulp, zie de [instructies]({help_url}).",
         "data": {
           "redirect": "Gekopieerde paginabron of code"
         },
         "data_description": {
-          "redirect": "Plak de gekopieerde paginabron, `<form>`-HTML, de code, of een `jumbo://callbacks/login?code=...`-adres."
+          "redirect": "Plak de gekopieerde paginabron, formulier-HTML, de code, of een `jumbo://callbacks/login?code=...`-adres."
         }
       },
       "reauth_confirm": {
         "title": "Opnieuw inloggen bij Jumbo",
-        "description": "1. Open de [inlogpagina van Jumbo]({url}). Die opent in een nieuw tabblad op je computer.\n2. Log in met je Jumbo-account. Na het inloggen blijft de pagina leeg (of je browser meldt dat het `jumbo://`-adres niet geopend kan worden; sluit die melding). Dat klopt.\n3. Open de ontwikkelaarstools (**Cmd+Option+I** op een Mac, **F12** op Windows/Linux) — of druk in Safari op **Cmd+Option+U** (Toon paginabron; zet eerst **Toon functies voor webontwikkelaars** aan onder **Instellingen** > **Geavanceerd**).\n4. Kopieer de paginabron, het `<form>`-element (tabblad **Elementen** / **Inspector** > rechtsklik `<form>` > **Kopiëren** > **outerHTML kopiëren**), of alleen de `value` van `<input name=\"code\">`.\n5. Plak het hieronder.\n\nDe code werkt één keer en maar een paar minuten. Wordt die geweigerd, begin dan opnieuw met de link bij stap 1. Voor hulp, zie de [instructies]({help_url}).",
+        "description": "1. Open de [inlogpagina van Jumbo]({url}). Die opent in een nieuw tabblad op je computer.\n2. Log in met je Jumbo-account. Na het inloggen blijft de pagina leeg (of je browser meldt dat het `jumbo://`-adres niet geopend kan worden; sluit die melding). Dat klopt.\n3. Open de ontwikkelaarstools (**Cmd+Option+I** op een Mac, **F12** op Windows/Linux) — of druk in Safari op **Cmd+Option+U** (Toon paginabron; zet eerst **Toon functies voor webontwikkelaars** aan onder **Instellingen** > **Geavanceerd**).\n4. Kopieer de paginabron, het `form`-element (tabblad **Elementen** / **Inspector** > rechtsklik `form` > **Kopiëren** > **outerHTML kopiëren**), of alleen de `value` van het `code`-veld.\n5. Plak het hieronder.\n\nDe code werkt één keer en maar een paar minuten. Wordt die geweigerd, begin dan opnieuw met de link bij stap 1. Voor hulp, zie de [instructies]({help_url}).",
         "data": {
           "redirect": "Gekopieerde paginabron of code"
         },
         "data_description": {
-          "redirect": "Plak de gekopieerde paginabron, `<form>`-HTML, de code, of een `jumbo://callbacks/login?code=...`-adres."
+          "redirect": "Plak de gekopieerde paginabron, formulier-HTML, de code, of een `jumbo://callbacks/login?code=...`-adres."
         }
       }
     },
